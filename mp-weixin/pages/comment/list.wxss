@@ -1,0 +1,175 @@
+.container {
+  background-color: #f5f5f5;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.filter-header {
+  background-color: #fff;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.score-summary {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 20rpx;
+}
+
+.total-score {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #20B2AA;
+  margin-right: 10rpx;
+}
+
+.total-desc {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.total-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 24rpx;
+  padding: 10rpx 20rpx;
+  background-color: #f0f0f0;
+  border-radius: 30rpx;
+  margin-right: 20rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+.tag.active {
+  background-color: #E0F2F1;
+  color: #20B2AA;
+  border: 1rpx solid #20B2AA;
+}
+
+/* List */
+.comment-list {
+  flex: 1;
+  overflow: hidden;
+  padding: 20rpx;
+}
+
+.comment-item {
+  background-color: #fff;
+  border-radius: 10rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.user-meta {
+  flex: 1;
+}
+
+.nickname {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}
+
+.time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.star-row {
+  display: flex;
+}
+
+.star {
+  font-size: 24rpx;
+  color: #ddd;
+  margin-left: 5rpx;
+}
+
+.star.filled {
+  color: #FFB74D;
+}
+
+.content {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 20rpx;
+}
+
+.media-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 20rpx;
+}
+
+.comment-img {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 8rpx;
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.reply-box {
+  background-color: #f9f9f9;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+}
+
+.reply-label {
+  color: #333;
+  font-weight: bold;
+}
+
+.reply-content {
+  color: #666;
+}
+
+.loading, .no-more, .empty {
+  text-align: center;
+  color: #999;
+  font-size: 24rpx;
+  padding: 20rpx 0;
+}
+
+/* Footer */
+.footer-bar {
+  background-color: #fff;
+  padding: 20rpx 30rpx;
+  border-top: 1rpx solid #eee;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.write-btn {
+  background-color: #20B2AA;
+  color: #fff;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+}

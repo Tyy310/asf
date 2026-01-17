@@ -1,0 +1,119 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+.status-card {
+  background-color: #e64340;
+  color: #fff;
+  padding: 40rpx;
+}
+
+.status-text {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.status-desc {
+  font-size: 26rpx;
+  opacity: 0.8;
+}
+
+.info-card {
+  background-color: #fff;
+  margin: 20rpx;
+  border-radius: 10rpx;
+  padding: 30rpx;
+}
+
+.hotel-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.address {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background-color: #eee;
+  margin: 20rpx 0;
+}
+
+.date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.date-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 5rpx;
+}
+
+.value {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.night-count {
+  font-size: 24rpx;
+  color: #333;
+  border: 1rpx solid #eee;
+  padding: 2rpx 10rpx;
+  border-radius: 20rpx;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+.price {
+  color: #e64340;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.footer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fff;
+  padding: 20rpx;
+  display: flex;
+  justify-content: flex-end;
+  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.05);
+}
+
+.btn {
+  margin-left: 20rpx;
+  font-size: 28rpx;
+  background-color: #fff;
+  border: 1rpx solid #ccc;
+  color: #666;
+}
+
+.btn.primary {
+  color: #e64340;
+  border-color: #e64340;
+}

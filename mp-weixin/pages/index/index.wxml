@@ -1,0 +1,110 @@
+<view class="container">
+  <!-- Top Banner Area -->
+  <view class="banner-area">
+    <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{3000}}" duration="{{500}}" circular="{{true}}" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#20B2AA">
+      <swiper-item wx:for="{{bannerList}}" wx:key="*this">
+        <image class="banner-bg" src="{{item}}" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+    <view class="banner-overlay">
+      <view class="welcome-text">
+        <text class="quote-mark">“</text>
+        <view>悦享酒店</view>
+        <view>发现属于你的舒适空间</view>
+        <text class="quote-mark-right">”</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Floating Search Box -->
+  <view class="search-card">
+    <view class="search-row location-row">
+       <view class="location-left">
+         <view class="label">目的地</view>
+         <picker mode="region" bindchange="bindRegionChange" value="{{region}}">
+           <view class="value">{{destination}}</view>
+         </picker>
+       </view>
+       <view class="location-right" bindtap="handleNearbySearch">
+         <view class="nearby-btn">
+           <text class="nearby-icon">📍</text>
+           <text>附近酒店</text>
+         </view>
+       </view>
+    </view>
+    <view class="divider"></view>
+    <view class="search-row date-row" bindtap="openCalendar">
+       <view class="date-col">
+         <view class="label">入住</view>
+         <view class="value">{{checkInDate}}</view>
+       </view>
+       <view class="date-arrow">→</view>
+       <view class="date-col">
+         <view class="label">离店</view>
+         <view class="value">{{checkOutDate}}</view>
+       </view>
+    </view>
+    <view class="divider"></view>
+    <view class="search-row people-row">
+       <view class="label">人数</view>
+       <picker range="{{peopleRange}}" bindchange="bindPeopleChange">
+         <view class="value">{{peopleCount}}人 <text class="arrow">▼</text></view>
+       </picker>
+    </view>
+    
+    <button class="search-btn" bindtap="toSearch" style="position: relative; left: 0rpx; top: -4rpx">立即查找</button>
+  </view>
+
+  <!-- Nav Grid (King Kong Area) -->
+  <view class="nav-grid">
+    <view class="nav-item" wx:for="{{navItems}}" wx:key="id">
+      <view class="icon-box" style="background-color: {{item.color}}">
+        <image src="{{item.icon}}" class="nav-icon"></image>
+      </view>
+      <text class="nav-text">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- Promotion Banner (Optional) -->
+  <view class="promo-banner">
+    <view class="promo-text">约上好友两三，一起入住吧</view>
+    <image class="promo-bg" src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" mode="aspectFill"></image>
+  </view>
+
+  <!-- Hotel List -->
+  <view class="section-header">
+    <view class="title">精选 · 舒适体验</view>
+    <view class="subtitle">让你能够充分享受旅程</view>
+  </view>
+
+  <view class="hotel-list">
+    <view class="hotel-card" wx:for="{{hotelList}}" wx:key="id" bindtap="toHotelDetail" data-id="{{item.id}}">
+      <view class="card-left">
+        <image src="{{item.image}}" mode="aspectFill"></image>
+        <view class="hot-tag" wx:if="{{index === 0}}">HOT 热门推荐</view>
+      </view>
+      <view class="card-right">
+        <view class="hotel-name">{{item.name}}</view>
+        <view class="hotel-location">📍 {{item.distance}} · {{item.address}}</view>
+        
+        <view class="tags-row">
+           <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:if="{{index < 2}}">{{item}}</text>
+        </view>
+
+        <view class="price-row">
+          <view class="price-box">
+            <text class="currency">¥</text>
+            <text class="price">{{item.price}}</text>
+            <text class="unit">起</text>
+          </view>
+          <view class="stock-tip" wx:if="{{item.remainingRooms < 5}}">今日仅剩{{item.remainingRooms}}间</view>
+        </view>
+
+        <view class="action-row">
+           <view class="score-badge">{{item.score}}分</view>
+           <button class="book-btn">立即预订</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

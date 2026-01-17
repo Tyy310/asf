@@ -1,0 +1,45 @@
+<view class="container">
+  <!-- Rating -->
+  <view class="section score-section">
+    <text class="label">评分</text>
+    <view class="star-row">
+      <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star {{item <= score ? 'filled' : ''}}" bindtap="setScore" data-score="{{item}}">★</text>
+    </view>
+    <text class="score-text">{{scoreText[score-1] || '点击星星打分'}}</text>
+  </view>
+
+  <!-- Content -->
+  <view class="section content-section">
+    <textarea class="comment-input" placeholder="酒店环境、服务、卫生怎么样？分享您的入住体验..." maxlength="500" bindinput="handleInput" value="{{content}}"></textarea>
+    <view class="word-count">{{content.length}}/500</view>
+  </view>
+
+  <!-- Images -->
+  <view class="section image-section">
+    <view class="img-grid">
+      <view class="img-item" wx:for="{{images}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill"></image>
+        <view class="del-btn" bindtap="delImage" data-index="{{index}}">×</view>
+      </view>
+      <view class="upload-btn" bindtap="chooseImage" wx:if="{{images.length < 9}}">
+        <text class="plus">+</text>
+        <text class="upload-text">上传照片</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Anonymous -->
+  <view class="section anonymous-section">
+    <checkbox-group bindchange="toggleAnonymous">
+      <label class="checkbox">
+        <checkbox value="true" checked="{{isAnonymous}}" color="#20B2AA"/>
+        <text>匿名评价</text>
+      </label>
+    </checkbox-group>
+  </view>
+
+  <!-- Submit -->
+  <view class="submit-bar">
+    <button class="submit-btn" bindtap="submit">发布评价</button>
+  </view>
+</view>

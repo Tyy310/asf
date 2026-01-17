@@ -1,0 +1,52 @@
+<view class="container">
+  <!-- Filter Header -->
+  <view class="filter-header">
+    <view class="score-summary">
+      <text class="total-score">4.8</text>
+      <text class="total-desc">超棒</text>
+      <text class="total-count">128条评价</text>
+    </view>
+    <view class="tags-row">
+       <view class="tag {{currentFilter === 'all' ? 'active' : ''}}" bindtap="setFilter" data-type="all">全部</view>
+       <view class="tag {{currentFilter === 'pic' ? 'active' : ''}}" bindtap="setFilter" data-type="pic">有图(32)</view>
+       <view class="tag {{currentFilter === 'good' ? 'active' : ''}}" bindtap="setFilter" data-type="good">好评(110)</view>
+       <view class="tag {{currentFilter === 'bad' ? 'active' : ''}}" bindtap="setFilter" data-type="bad">差评(2)</view>
+    </view>
+  </view>
+
+  <!-- Comment List -->
+  <scroll-view scroll-y class="comment-list" bindscrolltolower="loadMore">
+    <view class="comment-item" wx:for="{{list}}" wx:key="id">
+       <view class="user-info">
+         <image class="avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+         <view class="user-meta">
+           <text class="nickname">{{item.nickname}}</text>
+           <text class="time">{{item.time}}</text>
+         </view>
+         <view class="star-row">
+            <text wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star {{scoreValue <= list[index].score ? 'filled' : ''}}" wx:for-item="scoreValue">★</text>
+         </view>
+       </view>
+       
+       <view class="content">{{item.content}}</view>
+       
+       <view class="media-row" wx:if="{{item.images && item.images.length > 0}}">
+          <image wx:for="{{item.images}}" wx:key="*this" wx:for-item="img" src="{{img}}" mode="aspectFill" class="comment-img" bindtap="previewImage" data-urls="{{item.images}}" data-current="{{img}}"></image>
+       </view>
+       
+       <view class="reply-box" wx:if="{{item.reply}}">
+         <text class="reply-label">酒店回复：</text>
+         <text class="reply-content">{{item.reply}}</text>
+       </view>
+    </view>
+    
+    <view class="loading" wx:if="{{loading}}">加载中...</view>
+    <view class="no-more" wx:if="{{!hasMore && list.length > 0}}">没有更多了</view>
+    <view class="empty" wx:if="{{list.length === 0 && !loading}}">暂无评价</view>
+  </scroll-view>
+
+  <!-- Footer Action -->
+  <view class="footer-bar">
+    <button class="write-btn" bindtap="toAdd">写评价</button>
+  </view>
+</view>

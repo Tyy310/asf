@@ -1,0 +1,43 @@
+<view class="container">
+  <image class="header-img" src="{{hotel.image}}" mode="aspectFill"></image>
+  
+  <view class="hotel-info-box">
+    <view class="name">{{hotel.name}}</view>
+    <view class="score-line">
+      <text class="score">{{hotel.score}}分</text>
+      <text class="desc">高档型 · {{hotel.tags[0]}}</text>
+    </view>
+    <view class="address" bindtap="openLocation">
+      <text>📍 {{hotel.address}}</text>
+      <text class="map-link">地图 ></text>
+    </view>
+  </view>
+
+  <view class="room-list">
+    <!-- Reviews Entry -->
+    <view class="section-title review-entry" bindtap="toComments">
+      <view>用户评价 ({{commentCount || 0}})</view>
+      <view class="entry-right">
+        <text class="score">{{hotel.score}}分</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+    
+    <view class="section-title">房型选择</view>
+    <view class="room-item" wx:for="{{rooms}}" wx:key="id">
+      <image class="room-img" src="{{item.kefangtupian}}" mode="aspectFill" bindtap="toRoomDetail" data-id="{{item.id}}"></image>
+      <view class="room-info">
+        <view class="room-name">{{item.kefangmingcheng}}</view>
+        <view class="room-desc">{{item.mianji}} | {{item.chuangxing}}</view>
+        <view class="room-tags">
+           <text class="tag">含早</text>
+           <text class="tag">免费取消</text>
+        </view>
+        <view class="price-box">
+           <view class="price">¥{{item.kefangjiage}}</view>
+           <button class="book-btn" bindtap="toBook" data-id="{{item.id}}">预订</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

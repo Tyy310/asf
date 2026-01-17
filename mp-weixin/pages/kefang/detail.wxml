@@ -1,0 +1,98 @@
+<view class="container">
+  <!-- Top Swiper -->
+  <view class="swiper-box">
+    <swiper class="room-swiper" indicator-dots="{{false}}" circular bindchange="onSwiperChange">
+      <swiper-item wx:for="{{room.images}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" class="slide-image" bindtap="previewImage" data-current="{{item}}"></image>
+      </swiper-item>
+    </swiper>
+    <view class="close-btn" bindtap="goBack">×</view>
+    <view class="page-count">{{current + 1}}/{{room.images.length}}</view>
+  </view>
+
+  <!-- Content -->
+  <scroll-view scroll-y class="content-scroll">
+    <view class="title-section">
+      <view class="room-name">{{room.kefangmingcheng}}</view>
+    </view>
+
+    <!-- Info Grid -->
+    <view class="info-grid">
+      <view class="grid-item">
+        <text class="grid-val">{{room.mianji}}</text>
+        <text class="grid-label">面积</text>
+      </view>
+      <view class="grid-item">
+        <text class="grid-val">{{room.louceng}}</text>
+        <text class="grid-label">楼层</text>
+      </view>
+      <view class="grid-item">
+        <text class="grid-val link">{{room.wifi}}</text>
+        <text class="grid-label">网络</text>
+      </view>
+      <view class="grid-item">
+        <text class="grid-val">{{room.chuanghu}}</text>
+        <text class="grid-label">窗户</text>
+      </view>
+      <view class="grid-item">
+        <text class="grid-val">{{room.keyan}}</text>
+        <text class="grid-label">吸烟</text>
+      </view>
+    </view>
+
+    <!-- Detailed List -->
+    <view class="detail-list">
+      <view class="detail-item">
+        <view class="icon-box"><text class="icon">👤</text></view>
+        <view class="detail-content">
+          <text class="detail-title">最多可入住{{room.ruzhurenshu}}人</text>
+        </view>
+      </view>
+      <view class="detail-item">
+        <view class="icon-box"><text class="icon">🛏️</text></view>
+        <view class="detail-content">
+          <text class="detail-title">{{room.chuangxing}}</text>
+          <text class="detail-sub">不可额外加床</text>
+        </view>
+      </view>
+      <view class="detail-item">
+        <view class="icon-box"><text class="icon">🍽️</text></view>
+        <view class="detail-content">
+          <text class="detail-title">{{room.zaocan}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Breakfast Calendar -->
+    <view class="calendar-box">
+      <view class="cal-header">
+        <view class="cal-col">{{checkInDate}}</view>
+        <view class="cal-col">{{checkOutDate}}</view>
+      </view>
+      <view class="cal-body">
+        <view class="cal-col">/</view>
+        <view class="cal-col">{{room.zaocan}}</view>
+      </view>
+    </view>
+    
+    <!-- Spacer for bottom bar -->
+    <view style="height: 120rpx;"></view>
+  </scroll-view>
+
+  <!-- Bottom Bar -->
+  <view class="bottom-bar">
+    <view class="action-left">
+       <view class="price-info">
+         <view class="price-row">
+           <text class="currency">¥</text>
+           <text class="current-price">{{room.kefangjiage}}</text>
+         </view>
+         <view class="discount-row">
+            <text class="original-price">¥{{room.yuanjia}}</text>
+            <text class="discount-tag">已优惠¥{{room.youhui}}</text>
+         </view>
+       </view>
+    </view>
+    <button class="book-now-btn" bindtap="toBook">立即预订</button>
+  </view>
+</view>

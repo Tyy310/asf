@@ -1,0 +1,45 @@
+<view class="calendar-container">
+  <view class="header">
+    <view class="title">选择日期</view>
+    <view class="subtitle">入住离店时间为北京时间</view>
+  </view>
+  
+  <view class="week-header">
+    <text class="week-day weekend">日</text>
+    <text class="week-day">一</text>
+    <text class="week-day">二</text>
+    <text class="week-day">三</text>
+    <text class="week-day">四</text>
+    <text class="week-day">五</text>
+    <text class="week-day weekend">六</text>
+  </view>
+
+  <scroll-view scroll-y class="month-list">
+    <view class="month-item" wx:for="{{months}}" wx:key="yearMonth">
+      <view class="month-title">{{item.year}}年{{item.month}}月</view>
+      <view class="month-bg">{{item.month}}</view>
+      <view class="days-grid">
+        <view 
+          class="day-item {{day.type}} {{day.isToday ? 'today' : ''}} {{day.isSelected ? 'selected' : ''}} {{day.isRange ? 'in-range' : ''}} {{day.isStart ? 'start-date' : ''}} {{day.isEnd ? 'end-date' : ''}}" 
+          wx:for="{{item.days}}" 
+          wx:key="dateStr" 
+          wx:for-item="day"
+          bindtap="onDayTap"
+          data-date="{{day.dateStr}}"
+          data-disabled="{{day.type === 'empty' || day.disabled}}"
+        >
+          <view class="day-text" wx:if="{{day.type !== 'empty'}}">
+             <block wx:if="{{day.isStart}}">入住</block>
+             <block wx:elif="{{day.isEnd}}">离店</block>
+             <block wx:else>{{day.day}}</block>
+          </view>
+          <view class="day-label" wx:if="{{day.isToday && !day.isStart && !day.isEnd}}">今天</view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="footer">
+     <button class="confirm-btn" bindtap="confirmDate">确认选择</button>
+  </view>
+</view>

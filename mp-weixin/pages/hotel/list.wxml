@@ -1,0 +1,83 @@
+<view class="container">
+  <!-- Top Search & Filter Area -->
+  <view class="top-bar">
+    <!-- Search Row -->
+    <view class="search-row">
+      <view class="back-icon" bindtap="goBack">
+        <text class="arrow-left">〈</text>
+      </view>
+      <view class="search-input-box">
+        <view class="search-info">
+          <text class="city">北京</text> <!-- Fixed for demo, or bind to destination -->
+          <text class="dates">住01-16 离01-17</text>
+        </view>
+        <input class="search-input" placeholder="位置/品牌/酒店名" value="{{keyword}}" bindinput="onInput" bindconfirm="onSearch" />
+      </view>
+      <view class="map-icon-box">
+        <image src="/images/location.png" class="map-icon"></image>
+        <text>地图</text>
+      </view>
+    </view>
+
+    <!-- Filter Tabs -->
+    <view class="filter-tabs">
+      <view class="tab-item {{currentSort === 'smart' ? 'active' : ''}}" bindtap="handleSort" data-type="smart">
+        <text>智能排序</text>
+        <text class="arrow-down">▼</text>
+      </view>
+      <view class="tab-item {{currentSort === 'distance' ? 'active' : ''}}" bindtap="handleSort" data-type="distance">
+        <text>距离优先</text>
+      </view>
+      <view class="tab-item {{currentSort === 'price_asc' || currentSort === 'price_desc' ? 'active' : ''}}" bindtap="togglePriceSort">
+        <text>价格/星级</text>
+        <text class="arrow-down">▼</text>
+      </view>
+      <view class="tab-item" bindtap="openFilterModal">
+        <text>筛选</text>
+        <text class="filter-icon">T</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Hotel List -->
+  <scroll-view scroll-y class="hotel-list-scroll">
+    <view class="hotel-list">
+      <view class="hotel-item" wx:for="{{list}}" wx:key="id" bindtap="toDetail" data-id="{{item.id}}">
+        <image class="thumb" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="info">
+          <view class="name-row">
+            <text class="name">{{item.name}}</text>
+          </view>
+          
+          <view class="score-row">
+            <text class="score">{{item.score}}分</text>
+            <text class="comment-desc">棒</text>
+            <text class="comment-count">1000+条点评</text>
+          </view>
+
+          <view class="location-row">
+            <text class="distance">距市中心 {{item.distance || '2.5km'}}</text>
+            <text class="area">{{item.address}}</text>
+          </view>
+
+          <view class="tags-row">
+             <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+          </view>
+
+          <view class="price-row">
+            <view class="price-box">
+              <text class="currency">¥</text>
+              <text class="price">{{item.price}}</text>
+              <text class="unit">起</text>
+            </view>
+            <view class="discount-tag" wx:if="{{index % 2 === 0}}">已减¥20</view>
+          </view>
+        </view>
+      </view>
+      
+      <view class="empty" wx:if="{{list.length === 0}}">
+        <text>暂无符合条件的酒店</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,271 @@
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f5f5;
+}
+
+/* Top Bar */
+.top-bar {
+  background-color: #fff;
+  padding: 0 20rpx;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1rpx solid #eee;
+}
+
+/* Search Row */
+.search-row {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  padding: 10rpx 0;
+}
+
+.back-icon {
+  width: 60rpx;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow-left {
+  font-size: 40rpx;
+  color: #333;
+}
+
+.search-input-box {
+  flex: 1;
+  background-color: #f2f2f2;
+  border-radius: 44rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  margin: 0 20rpx;
+}
+
+.search-info {
+  display: flex;
+  flex-direction: column;
+  margin-right: 20rpx;
+  border-right: 1rpx solid #ddd;
+  padding-right: 20rpx;
+  justify-content: center;
+}
+
+.city {
+  font-size: 24rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.dates {
+  font-size: 18rpx;
+  color: #999;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: #333;
+}
+
+.map-icon-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60rpx;
+}
+
+.map-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-bottom: 2rpx;
+}
+
+.map-icon-box text {
+  font-size: 20rpx;
+  color: #666;
+}
+
+/* Filter Tabs */
+.filter-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.tab-item.active {
+  color: #20B2AA;
+  font-weight: bold;
+}
+
+.arrow-down {
+  font-size: 20rpx;
+  margin-left: 6rpx;
+}
+
+.filter-icon {
+  font-size: 24rpx;
+  margin-left: 6rpx;
+}
+
+/* Hotel List */
+.hotel-list-scroll {
+  flex: 1;
+  overflow: hidden;
+}
+
+.hotel-list {
+  padding: 20rpx;
+}
+
+.hotel-item {
+  display: flex;
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.02);
+}
+
+.thumb {
+  width: 200rpx;
+  height: 260rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.name-row {
+  margin-bottom: 8rpx;
+}
+
+.name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.4;
+}
+
+.score-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 8rpx;
+}
+
+.score {
+  font-size: 30rpx;
+  color: #20B2AA;
+  font-weight: bold;
+  margin-right: 10rpx;
+}
+
+.comment-desc {
+  font-size: 24rpx;
+  color: #20B2AA;
+  font-weight: bold;
+  margin-right: 15rpx;
+}
+
+.comment-count {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.location-row {
+  margin-bottom: 10rpx;
+}
+
+.distance {
+  font-size: 24rpx;
+  color: #333;
+  margin-right: 15rpx;
+  font-weight: bold;
+}
+
+.area {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 10rpx;
+}
+
+.tag {
+  font-size: 20rpx;
+  color: #666;
+  background-color: #f5f5f5;
+  padding: 2rpx 8rpx;
+  border-radius: 4rpx;
+  margin-right: 10rpx;
+  margin-bottom: 6rpx;
+}
+
+.price-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.price-box {
+  color: #ff5000;
+  display: flex;
+  align-items: baseline;
+}
+
+.currency {
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.price {
+  font-size: 40rpx;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.unit {
+  font-size: 22rpx;
+  color: #999;
+  margin-left: 4rpx;
+}
+
+.discount-tag {
+  font-size: 20rpx;
+  color: #ff5000;
+  border: 1rpx solid #ff5000;
+  padding: 0 6rpx;
+  border-radius: 4rpx;
+}
+
+.empty {
+  text-align: center;
+  color: #999;
+  margin-top: 100rpx;
+  font-size: 26rpx;
+}
